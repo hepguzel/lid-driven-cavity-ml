@@ -8,15 +8,12 @@ Main finding: the forest does not interpolate in Re. For Re = 700 it returns
 the Re = 400 field almost exactly; for Re = 701 it returns the Re = 1000 field.
 """
  
-import os
- 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
- 
-FOAM_RUN = os.environ.get('FOAM_RUN')
+
 COMPONENTS = ['Ux', 'Uy']
  
  
@@ -24,7 +21,7 @@ COMPONENTS = ['Ux', 'Uy']
 # 1. Data
 # ============================================================
  
-df = pd.read_csv(f"{FOAM_RUN}/cavity_data.csv")
+df = pd.read_csv("../CFD/cavity_data.csv")
  
 # Inputs: cell-centre position and Reynolds number
 X = df[['x', 'y', 'Re']].values

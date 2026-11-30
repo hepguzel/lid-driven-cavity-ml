@@ -204,11 +204,19 @@ The MLP also has limits that the tests above do not cover: it was not tested out
 
 ## 6. Next step
 
-A **physics-informed neural network (PINN)** adds the residuals of the governing equations (continuity and momentum) to the loss, so that the network is penalised not only for disagreeing with the data, but also for violating the physics.
+A **physics-informed neural network (PINN)** adds the residuals of the governing equations
+(continuity and momentum) to the loss, so that the network is penalised not only for disagreeing
+with the data, but also for violating the physics.
 
-The expected advantages are physical consistency and the ability to learn from fewer simulations. PINNs are, however, known to be harder to train, especially at higher Reynolds numbers, so these advantages have to be shown, not assumed. The next study will therefore test whether a PINN improves on the MLP and on the interpolation baseline, using the same data, test cases and baselines as here.
+The expected advantages are physical consistency and the ability to learn from fewer simulations.
+PINNs are, however, known to be harder to train, especially at higher Reynolds numbers, so these
+advantages have to be shown, not assumed.
 
----
+As a first step, a [data-free PINN](../PINN-data-free/README.md) was trained at Re = 100 on the
+equations alone, without any CFD data. It addresses a different question from this report, so its
+errors are not comparable with those of the MLP. A direct comparison with the MLP, on the same
+data and test cases, would require a PINN that takes Re as an input and is trained with CFD data;
+this is left for later work.
 
 ## Files
 
