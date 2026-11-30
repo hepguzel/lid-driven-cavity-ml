@@ -116,7 +116,7 @@ Both experiments start from the same initial weights and use the same training p
 | Stage 1 | Adam, 40,000 epochs; learning rate 10⁻³, multiplied by 0.3 every 10,000 epochs | Adam, 10,000 epochs; learning rate 10⁻³ |
 | Stage 2 | — | L-BFGS, 10 steps of up to 500 iterations each |
 
-**L-BFGS** is a quasi-Newton optimiser: it estimates the curvature of the loss from the recent history of gradients and uses it to choose both the direction and the length of each step (strong Wolfe line search; history size 50). It works best close to a minimum and with a deterministic loss, which is the case here: the training points are fixed and the loss is computed over all of them. Adam is therefore used first, to bring the network close to thesolution, and L-BFGS to refine it.
+**L-BFGS** is a quasi-Newton optimiser: it estimates the curvature of the loss from the recent history of gradients and uses it to choose both the direction and the length of each step (strong Wolfe line search; history size 50). It works best close to a minimum and with a deterministic loss, which is the case here: the training points are fixed and the loss is computed over all of them. Adam is therefore used first, to bring the network close to the solution, and L-BFGS to refine it.
 
 ---
 
@@ -130,7 +130,7 @@ Both experiments start from the same initial weights and use the same training p
 
 <img src="PINN_adam_lbfgs_loss.png" alt="Training loss, PINN-Adam+L-BFGS" width="800">
 
-**PINN-Adam+L-BFGS.** The Adam stage is identical to the first 10,000 epochs of PINN-Adam. The first L-BFGS step (up to 500 iterations) reduces the loss from 6.5 × 10⁻³ to 9.5 × 10⁻⁴, reduces the loss from 6.5 × 10⁻³ to 9.5 × 10⁻⁴; PINN-Adam needed about 6,500 more epochs to reach the same value. The loss keeps falling to 2.8 × 10⁻⁵; the last step stops early, a sign that L-BFGS is approaching the limit of this set-up.
+**PINN-Adam+L-BFGS.** The Adam stage is identical to the first 10,000 epochs of PINN-Adam. The first L-BFGS step (up to 500 iterations) reduces the loss from 6.5 × 10⁻³ to 9.5 × 10⁻⁴; PINN-Adam needed about 6,500 more epochs to reach the same value. The loss keeps falling to 2.8 × 10⁻⁵; the last step stops early, a sign that L-BFGS is approaching the limit of this set-up.
 
 ### 5.2 Predicted fields
 
@@ -168,6 +168,9 @@ In the error maps of PINN-Adam+L-BFGS, the largest errors are at the two top cor
 
 The CFD solution agrees with the benchmark of Ghia et al. (1982) on both centrelines, which
 validates it as the reference.
+The CFD solution agrees with the benchmark of Ghia et al. (1982) on both centrelines, which
+validates it as the reference. (The u-values of Ghia et al. were taken from a published copy of
+their Table I; the v-values were transcribed from a secondary source.)
 
 - **u along the vertical centreline:** both PINNs follow the reference closely. L-BFGS improves the agreement in the lower half, where the flow returns to the left.
 - **v along the horizontal centreline:** both PINNs underpredict the peaks. The reference values are 0.175 and −0.245; PINN-Adam reaches about 0.149 and −0.213, PINN-Adam+L-BFGS about 0.157 and −0.220. L-BFGS reduces the shortfall from about 15% to about 10%, but does not remove it. The error has the same shape for both optimisers, which suggests that it comes from the set-up rather than from the training.
@@ -241,7 +244,7 @@ The Adam stage of PINN-Adam+L-BFGS also reproduces the first 10,000 epochs of PI
 | PINN-Adam (40,000 Adam epochs) | about 42 min |
 | PINN-Adam+L-BFGS (10,000 Adam epochs + L-BFGS) | about 11 + 8 min |
 
-Run times measured on an Intel Core i5-1235U (12 threads), 16 GB RAM, Ubuntu 24.04, CPU only, Python 3.12, PyTorch [2.15].
+Run times measured on an Intel Core i5-1235U (12 threads), 16 GB RAM, Ubuntu 24.04, CPU only, Python 3.12, PyTorch 2.15.
 
 ---
 
