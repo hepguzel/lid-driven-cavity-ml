@@ -250,10 +250,7 @@ Run times measured on an Intel Core i5-1235U (12 threads), 16 GB RAM, Ubuntu 24.
 
 ## 8. Next step: data-assisted PINN
 
-The data-free PINN learns the flow from the equations alone and underpredicts the peaks of v. The next study adds a small number of CFD points to the loss, as a data term next to the equations and the boundary conditions. The questions:
-
-- How many CFD points are needed to correct the underpredicted peaks?
-- How does the accuracy change compared with the data-free PINN?
+The data-free PINN learns the flow from the equations alone and underpredicts the peaks of v. The [data-assisted PINN](../PINN-data-assisted/README.md) adds a small number of CFD points to the loss. With 25 points, the underpredicted peaks of v are corrected and the errors away from the top corners fall below about 1%.
 
 ---
 

@@ -32,7 +32,7 @@ A PINN is trained by minimising the residuals of the Navier–Stokes equations a
 
 - The **data-free PINN** solves the flow at Re = 100 without any CFD data. Its prediction matches the CFD solution with relative L2 errors of about 8% for u and 13% for v (RMSE ≈ 0.017 and 0.020). Training with Adam followed by L-BFGS reduces the errors by about 20% compared with Adam alone, in less than half the training time. Both models underpredict the peaks of v along the horizontal centreline by about 10%.
   See the [data-free PINN report](PINN-data-free/README.md).
-- A **data-assisted PINN**, which adds a small number of CFD points to the loss, is planned as the next model.
+- The **data-assisted PINN** adds a small number of CFD points to the loss. With 25 points (0.4% of the CFD cells), the errors away from the top corners fall to about 0.4% (u), 0.8% (v) and 1% (p), and the underpredicted peaks of v are corrected. More points bring no further improvement. See the [data-assisted PINN report](PINN-data-assisted/README.md).
 
 
 ## Repository structure
@@ -43,6 +43,7 @@ A PINN is trained by minimising the residuals of the Navier–Stokes equations a
 | [`RF/`](RF/) | Random Forest model, report and figures |
 | [`NN/`](NN/) | Neural network (MLP) model, report and figures |
 | [`PINN-data-free/`](PINN-data-free/) | Data-free PINN at Re = 100: notebooks,trained models, report and figures |
+| [`PINN-data-assisted/`](PINN-data-assisted/) | Data-assisted PINN at Re = 100: notebooks, trained models, report and figures |
 
 Each model folder contains its own code, report (`README.md`) and figures.
 
